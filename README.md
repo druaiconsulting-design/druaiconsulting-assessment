@@ -2,7 +2,7 @@
 
 **assessment.druaiconsulting.com**
 
-Standalone PWA for the DRU CLEAR™ AI Readiness Assessment — the sole entry point to the DRU AI Leadership Ecosystem™. Every agent CTA across the ecosystem points here.
+Standalone PWA for the DRU CLEAR™ AI Readiness Assessment — the sole entry point to the DRU AI Leadership Ecosystem. Every agent CTA across the ecosystem points here.
 
 ---
 
@@ -57,4 +57,4 @@ Assessment completion → `submissions` table (Supabase) + GHL webhook → Asses
 
 ---
 
-*DRU AI Consulting · DRU AI Leadership Ecosystem™ · © 2026 Dimensional Solns, LLC*
+*DRU AI Consulting · DRU AI Leadership Ecosystem · © 2026 Dimensional Solns, LLC*

@@ -72,9 +72,9 @@ const CLEAR_PILLARS: Array<{
 
 const FRAMEWORK_LABELS: Record<string, string> = {
   CLEAR: 'DRU CLEAR™',
-  '5D_LEADERSHIP': '5D Leadership™ Reflection',
-  '5C_CULTURAL_DNA': '5C Cultural DNA™ Reflection',
-  AI_SALES_MASTERY: 'AI Sales Mastery™ Reflection',
+  '5D_LEADERSHIP': '5D Leadership Reflection',
+  '5C_CULTURAL_DNA': '5C Cultural DNA Reflection',
+  AI_SALES_MASTERY: 'AI Sales Mastery Reflection',
 };
 
 // Fixed display order, both for frameworks and for pillars within each one.
@@ -94,9 +94,9 @@ const PILLAR_ORDER: Record<string, string[]> = {
 
 const CLOSING_TEXT: Record<string, string> = {
   strategic:
-    'Insight identifies five gaps individually. The DRU AI Transformation Pathway™ moves them together, one sequence across ninety days: Discover, Diagnose, Design, Deploy, Dominate, each stage built on the one before it. Please specify the gap positioned to move first.',
+    'Insight identifies five gaps individually. The DRU AI Transformation Pathway moves them together, one sequence across ninety days: Discover, Diagnose, Design, Deploy, Dominate, each stage built on the one before it. Please specify the gap positioned to move first.',
   executive:
-    'Insight delineates four distinct frameworks: DRU CLEAR™, 5D Leadership™, 5C Cultural DNA™, and AI Sales Mastery™. The DRU AI Transformation Pathway™ integrally advances all four frameworks through a comprehensive Full Ecosystem sequence spanning ninety days: Discover, Diagnose, Design, Deploy, and Dominate. This process includes twelve sessions, with each stage systematically building on the previous one. Kindly specify the framework designated to commence the sequence.',
+    'Insight delineates four distinct frameworks: DRU CLEAR™, 5D Leadership, 5C Cultural DNA, and AI Sales Mastery. The DRU AI Transformation Pathway integrally advances all four frameworks through a comprehensive Full Ecosystem sequence spanning ninety days: Discover, Diagnose, Design, Deploy, and Dominate. This process includes twelve sessions, with each stage systematically building on the previous one. Kindly specify the framework designated to commence the sequence.',
 };
 
 // ── Number boxes: one set under each CLEAR question that asks for figures ─────
