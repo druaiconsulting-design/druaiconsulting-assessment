@@ -16,7 +16,7 @@ export const PAYMENT_EXECUTIVE_URL = "https://link.druaiconsulting.com/payment-l
 export const CALENDAR_STRATEGIC_URL = "https://link.druaiconsulting.com/widget/bookings/dru-clear-ai-readiness-consultation";
 export const CALENDAR_EXECUTIVE_URL = "https://link.druaiconsulting.com/widget/bookings/dru-clear-ai-readiness-consultation8yxwmy";
 
-export const LOGO_CDN = "/DRU_CLEAR_TRANSPARENT.png";
+export const LOGO_CDN = "/dru-ai-consulting-ribbon-transparent-logo.png";
 export const HEADSHOT_CDN = "/deanna-avatar.jpg";
 
 // ── Expiry ────────────────────────────────────────────────────────────────────
