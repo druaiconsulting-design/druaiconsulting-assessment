@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { supabase } from "../../lib/supabase";
 import { DruLogo, ResultsTransitionBlock } from "./Utility";
-import { GAP_MESSAGES, TIER_MESSAGES, STRENGTH_MESSAGES, TIER_ONE_LINERS, BADGE_URLS, BENCHMARK_PERCENTILES } from "../constants";
+import { GAP_MESSAGES, TIER_MESSAGES, STRENGTH_MESSAGES, TIER_ONE_LINERS, BADGE_URLS } from "../constants";
 import { getPillarScore, getTier, sendWebhook, sendWebhookJson, saveToLocalStorage, normalizePhone, UTM_PARAMS } from "../utils";
 import { WEBHOOK_COMPLETE_URL } from "../config";
 import type { LeadData, Scores } from "../types";
@@ -27,7 +27,6 @@ export default function Results({ lead, scores, onBookCall }: {
   const topGaps         = sorted.filter((p) => p.score < 12).slice(0, 2);
   const strongestPillar = [...pillars].sort((a, b) => b.score - a.score)[0];
   const badgeUrl        = BADGE_URLS[tier.label];
-  const percentile      = BENCHMARK_PERCENTILES[tier.label];
   const [displayScore,   setDisplayScore]   = useState(0);
   const [badgeVisible,   setBadgeVisible]   = useState(false);
   const [oneLineVisible, setOneLineVisible] = useState(false);
@@ -260,8 +259,6 @@ export default function Results({ lead, scores, onBookCall }: {
           {shareLinkCopied ? (<><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>Link Copied!</>) : (<><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" /></svg>Share Your Score</>)}
         </button>
       </div>
-      {/* Percentile */}
-      <p className="text-xs text-center mb-4" style={{ color: "rgba(212,175,55,0.75)", fontStyle: "italic", lineHeight: 1.6, padding: "0 0.5rem" }}>You scored higher than <strong style={{ color: "#D4AF37" }}>{percentile}%</strong> of organizations assessed on AI readiness.</p>
       {/* Scroll hint */}
       {showScrollHint && (
         <div className="flex flex-col items-center mb-3" style={{ pointerEvents: "none" }}>
@@ -286,7 +283,7 @@ export default function Results({ lead, scores, onBookCall }: {
           {pillars.map((p, i) => (
             <div key={p.name}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.3rem", gap: "0.25rem" }}>
-                <span style={{ color: "#E6E6E6", fontSize: "clamp(0.68rem, 2.8vw, 0.75rem)", fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0 }}>{p.name[0]} — {p.name}</span>
+                <span style={{ color: "#E6E6E6", fontSize: "clamp(0.68rem, 2.8vw, 0.75rem)", fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0 }}>{p.name[0]}: {p.name}</span>
                 <span style={{ color: "#D4AF37", fontSize: "clamp(0.68rem, 2.8vw, 0.75rem)", fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0 }}>{p.score}/15</span>
               </div>
               <div className="pillar-bar-track" style={{ height: 5 }}>
@@ -305,7 +302,7 @@ export default function Results({ lead, scores, onBookCall }: {
             <div style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
               <span style={{ color: "#43A047", fontSize: "0.85rem", marginTop: 1, flexShrink: 0 }}>★</span>
               <div style={{ minWidth: 0, flex: 1 }}>
-                <p style={{ color: "#FFFFFF", fontSize: "clamp(0.68rem, 2.8vw, 0.75rem)", fontWeight: 600, marginBottom: "0.25rem" }}>{strongestPillar.name} — {strongestPillar.score}/15</p>
+                <p style={{ color: "#FFFFFF", fontSize: "clamp(0.68rem, 2.8vw, 0.75rem)", fontWeight: 600, marginBottom: "0.25rem" }}>{strongestPillar.name}: {strongestPillar.score}/15</p>
                 <p style={{ color: "#E6E6E6", fontSize: "clamp(0.65rem, 2.6vw, 0.7rem)", lineHeight: 1.6, margin: 0 }}>{STRENGTH_MESSAGES[strongestPillar.name]}</p>
               </div>
             </div>
@@ -315,7 +312,7 @@ export default function Results({ lead, scores, onBookCall }: {
       {/* Top gaps */}
       {topGaps.length > 0 && (
         <div className="mb-4">
-          <h3 className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "rgba(212,175,55,0.7)" }}>Top Gap Areas</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: "rgba(212,175,55,0.7)" }}>Areas of Need for Improvement</h3>
           <div className="flex flex-col gap-2">
             {topGaps.map((g) => (
               <div key={g.name} style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(212,175,55,0.12)", borderRadius: 8, padding: "0.6rem 0.75rem", wordBreak: "break-word", overflowWrap: "break-word" }}>
@@ -335,7 +332,7 @@ export default function Results({ lead, scores, onBookCall }: {
       <div className="dru-card mb-4" style={{ padding: "0.75rem 0.875rem" }}>
         <p style={{ color: "#E6E6E6", fontSize: "clamp(0.65rem, 2.8vw, 0.7rem)", lineHeight: 1.7 }}>{TIER_MESSAGES[tier.label]}</p>
       </div>
-      <ResultsTransitionBlock onContinue={onBookCall} />
+      <ResultsTransitionBlock next={`Results place the organization at ${tier.label} with ${scaledScore}%. The achievement ahead is ${({EMERGING:"DEVELOPING",DEVELOPING:"ADVANCING",ADVANCING:"LEADING",LEADING:"DOMINATE"} as Record<string,string>)[tier.label]}.`} onContinue={onBookCall} />
       {/* Copy link */}
       <button onClick={handleCopyResultsLink} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem", width: "100%", padding: "0.65rem 1rem", marginBottom: "1rem", background: resultsCopied ? "rgba(212,175,55,0.12)" : "transparent", color: resultsCopied ? "#D4AF37" : "rgba(212,175,55,0.7)", border: `1px solid ${resultsCopied ? "#D4AF37" : "rgba(212,175,55,0.3)"}`, borderRadius: 4, fontFamily: "'Montserrat', sans-serif", fontWeight: 700, fontSize: "0.8rem", letterSpacing: "0.06em", cursor: "pointer", transition: "all 0.2s" }}>
         {resultsCopied ? (<><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 3.5" stroke="#D4AF37" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>LINK COPIED!</>) : (<><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 1H13V5M13 1L7 7M6 3H2C1.44772 3 1 3.44772 1 4V12C1 12.5523 1.44772 13 2 13H10C10.5523 13 11 12.5523 11 12V8" stroke="rgba(212,175,55,0.7)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>COPY MY RESULTS LINK</>)}
@@ -347,7 +344,7 @@ export default function Results({ lead, scores, onBookCall }: {
         <DruLogo height={120} />
         <div>
           <p className="text-xs" style={{ color: "rgba(230,230,230,0.5)" }}>DRU AI Consulting</p>
-          <p className="text-xs" style={{ color: "rgba(230,230,230,0.35)", fontSize: "0.65rem" }}>DeAnna R. Upshaw — AI Authority</p>
+          <p className="text-xs" style={{ color: "rgba(230,230,230,0.35)", fontSize: "0.65rem" }}>DeAnna R. Upshaw, Your Trusted Strategist and AI Authority</p>
         </div>
       </div>
     </div>

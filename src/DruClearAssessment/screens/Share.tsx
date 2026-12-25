@@ -85,8 +85,8 @@ export default function Share({ lead, scores, onRevisit }: {
       <div style={{ width: 72, height: 72, minWidth: 72, minHeight: 72, borderRadius: "50%", border: "2px solid #D4AF37", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "1.25rem", background: "rgba(212,175,55,0.08)", flexShrink: 0 }}>
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 16L13 23L26 9" stroke="#D4AF37" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
       </div>
-      <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: "#D4AF37", lineHeight: 1.2, maxWidth: 340 }}>Lead the AI Conversation</h2>
-      <p className="text-base mb-2 max-w-xs" style={{ color: "#E6E6E6", lineHeight: 1.6 }}>Position yourself as an AI-forward leader. Share your results, invite others to assess their readiness, and expand the conversation.</p>
+      <h2 className="text-3xl font-bold mb-3" style={{ fontFamily: "'Playfair Display', serif", color: "#D4AF37", lineHeight: 1.2, maxWidth: 340 }}>Lead the Emotional Intelligence meets AI Conversation</h2>
+      <p className="text-base mb-2 max-w-xs" style={{ color: "#E6E6E6", lineHeight: 1.6 }}>Position yourself as an Emotional Intelligence meets AI forward leader. Share your results, invite others to assess their readiness, and expand the conversation.</p>
       <p className="text-xs mb-6 max-w-xs" style={{ color: "rgba(212,175,55,0.7)", fontStyle: "italic", lineHeight: 1.6 }}>Leaders across industries are using this assessment to benchmark their AI readiness.</p>
       {badgeUrl && (
         <div className="flex flex-col items-center" style={{ gap: "0.4rem", marginBottom: "1.5rem", width: "100%", maxWidth: 340, position: "relative", zIndex: 1 }}>
@@ -175,7 +175,7 @@ export default function Share({ lead, scores, onRevisit }: {
         <button onClick={onRevisit} style={{ background: "none", border: "none", color: "#D4AF37", fontWeight: 700, fontSize: "0.82rem", textDecoration: "underline", textUnderlineOffset: 3, cursor: "pointer", fontFamily: "'Montserrat', sans-serif" }}>→ Revisit Your Diagnostic Options</button>
       </div>
       <div style={{ width: "100%", maxWidth: 340, marginBottom: "1rem", textAlign: "center" }}>
-        <p style={{ color: "rgba(230,230,230,0.5)", fontSize: "0.72rem", marginBottom: "0.25rem" }}>Created by DeAnna R. Upshaw — AI Authority</p>
+        <p style={{ color: "rgba(230,230,230,0.5)", fontSize: "0.72rem", marginBottom: "0.25rem" }}>Created by DeAnna R. Upshaw<br />Your Trusted Strategist and AI Authority</p>
         <a href="https://druaiconsulting.com" target="_blank" rel="noopener noreferrer" style={{ color: "#D4AF37", fontSize: "0.72rem", textDecoration: "underline", textUnderlineOffset: 3 }}>druaiconsulting.com</a>
       </div>
     </div>

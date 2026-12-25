@@ -64,11 +64,10 @@ export function WelcomeScreen({ onStart }: { onStart: () => void }) {
           <img src={HEADSHOT_CDN} alt="DeAnna R. Upshaw" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top", display: "block" }} />
         </div>
         <h1 className="text-3xl font-bold text-center mb-1" style={{ fontFamily: "'Playfair Display', serif", color: "#D4AF37" }}>DeAnna R. Upshaw</h1>
-        <p className="text-lg font-medium text-center mb-1" style={{ color: "#FFFFFF" }}>AI Authority</p>
-        <p className="text-sm text-center" style={{ color: "#E6E6E6" }}>CEO DRU AI Consulting</p>
+        <p className="text-lg font-medium text-center mb-1" style={{ color: "#FFFFFF" }}>Your Trusted Strategist<br />and AI Authority</p>
+        <p className="text-sm text-center" style={{ color: "#E6E6E6" }}>Founder, CEO DRU AI Consulting</p>
       </div>
       <div className="gold-divider mb-6" />
-      <p className="text-center text-sm mb-6 italic" style={{ color: "#E6E6E6", fontFamily: "'Playfair Display', serif" }}>Your Trusted Strategist &amp; Partner</p>
       <p className="text-sm leading-relaxed mb-8" style={{ color: "#E6E6E6" }}>
         How ready is your organization for the AI era? Take the free{" "}
         <strong style={{ color: "#D4AF37" }}>DRU CLEAR™ AI Readiness Assessment</strong> and find out in 3 minutes.
@@ -127,19 +126,19 @@ export function NudgeBanner({ onDismiss, onBookNow }: { onDismiss: () => void; o
 
 // ── ResultsTransitionBlock ────────────────────────────────────────────────────
 
-export function ResultsTransitionBlock({ onContinue }: { onContinue: () => void }) {
+export function ResultsTransitionBlock({ onContinue, next }: { onContinue: () => void; next: string }) {
   return (
     <div style={{ width: "100%" }}>
       <div style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(212,175,55,0.18)", borderRadius: 8, padding: "1rem", marginBottom: "1rem" }}>
-        <p style={{ color: "#D4AF37", fontSize: "0.72rem", letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, marginBottom: "0.5rem", fontFamily: "'Montserrat', sans-serif" }}>What This Means For You</p>
-        <p style={{ color: "#E6E6E6", fontSize: "0.78rem", lineHeight: 1.7 }}>Your results highlight key areas across leadership, alignment, execution, and AI readiness. This gives you visibility into where gaps may exist — but not why they exist or how to fix them.</p>
-        <p style={{ color: "rgba(230,230,230,0.6)", fontSize: "0.75rem", lineHeight: 1.6, marginTop: "0.5rem", fontStyle: "italic" }}>Most leaders stay at this stage — aware of the challenges, but without a clear path forward.</p>
+        <p style={{ color: "#D4AF37", fontSize: "0.72rem", letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, marginBottom: "0.5rem", fontFamily: "'Montserrat', sans-serif" }}>Your View of The Transformation Pathway</p>
+        <p style={{ color: "rgba(230,230,230,0.6)", fontSize: "0.75rem", lineHeight: 1.6, marginTop: "0.5rem", fontStyle: "italic" }}>Picture leaders and teams sharing one direction, making Emotional Intelligence-meets-AI decisions with confidence, and showing progress the whole organization can see and build on together.</p>
       </div>
+      <p style={{ color: "#E6E6E6", fontSize: "0.75rem", lineHeight: 1.6, textAlign: "center", marginBottom: "1rem" }}>DeAnna R. Upshaw brings more than 10 years of experience in leadership development and over 25 years of experience in information technology to more than 240 satisfied clients.</p>
       <div style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(212,175,55,0.18)", borderRadius: 8, padding: "1rem", marginBottom: "1.25rem" }}>
-        <p style={{ color: "#D4AF37", fontSize: "0.72rem", letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, marginBottom: "0.5rem", fontFamily: "'Montserrat', sans-serif" }}>Your Next Step</p>
-        <p style={{ color: "#E6E6E6", fontSize: "0.78rem", lineHeight: 1.7 }}>To move forward, the next step is to go deeper — identify root causes, prioritize what matters most, and gain clarity on what actions to take.</p>
+        <p style={{ color: "#D4AF37", fontSize: "0.72rem", letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, marginBottom: "0.5rem", fontFamily: "'Montserrat', sans-serif" }}>The Next Dimension</p>
+        <p style={{ color: "#E6E6E6", fontSize: "0.78rem", lineHeight: 1.7 }}>{next}</p>
       </div>
-      <p style={{ color: "rgba(212,175,55,0.6)", fontSize: "0.68rem", textAlign: "center", fontStyle: "italic", marginBottom: "1rem", lineHeight: 1.5 }}>Your results are available for a limited time to ensure accuracy and relevance.</p>
+      <p style={{ color: "rgba(212,175,55,0.6)", fontSize: "0.68rem", textAlign: "center", fontStyle: "italic", marginBottom: "1rem", lineHeight: 1.5 }}>Results remain available for 48 hours. Take the step NOW!</p>
       <button className="btn-magenta" onClick={onContinue} style={{ marginBottom: "0.75rem" }}>Continue to Diagnostic Options →</button>
     </div>
   );
