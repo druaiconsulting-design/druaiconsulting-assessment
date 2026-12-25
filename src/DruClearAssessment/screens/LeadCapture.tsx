@@ -168,11 +168,12 @@ export default function LeadCapture({ onContinue }: { onContinue: (data: LeadDat
           <label className="text-xs font-medium mb-1 block" style={{ color: "rgba(230,230,230,0.6)" }}>Your Role / Title <span style={{ color: "#E53935" }}>*</span></label>
           <select className="dru-input" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} style={{ ...(submitted && !form.role ? { borderColor: "#E53935" } : {}), background: "#0A2342", color: form.role ? "#FFFFFF" : "rgba(230,230,230,0.4)", appearance: "auto" as const, cursor: "pointer" }}>
             <option value="" disabled>Select your role...</option>
-            <option value="C-Suite Executive">C-Suite Executive</option>
-            <option value="VP / Senior Director">VP / Senior Director</option>
+            <option value="Founder / Business Owner">Founder / Business Owner</option>
+            <option value="Executive Leader">Executive Leader</option>
             <option value="Director">Director</option>
             <option value="Team Leader">Team Leader</option>
-            <option value="Consultant / Advisor">Consultant / Advisor</option>
+            <option value="Emerging Leader">Emerging Leader</option>
+            <option value="Consultant">Consultant</option>
             <option value="Other">Other</option>
           </select>
           {submitted && !form.role && <p className="text-xs mt-1" style={{ color: "#E53935" }}>Required</p>}
