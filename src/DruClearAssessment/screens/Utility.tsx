@@ -133,7 +133,7 @@ export function ResultsTransitionBlock({ onContinue, next }: { onContinue: () =>
         <p style={{ color: "#D4AF37", fontSize: "0.72rem", letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, marginBottom: "0.5rem", fontFamily: "'Montserrat', sans-serif" }}>Your View of The Transformation Pathway</p>
         <p style={{ color: "rgba(230,230,230,0.6)", fontSize: "0.75rem", lineHeight: 1.6, marginTop: "0.5rem", fontStyle: "italic" }}>Picture leaders and teams sharing one direction, making Emotional Intelligence-meets-AI decisions with confidence, and showing progress the whole organization can see and build on together.</p>
       </div>
-      <p style={{ color: "#E6E6E6", fontSize: "0.75rem", lineHeight: 1.6, textAlign: "center", marginBottom: "1rem" }}>DeAnna R. Upshaw brings more than 10 years of experience in leadership development and over 25 years of experience in information technology to more than 240 satisfied clients.</p>
+      <p style={{ color: "#E6E6E6", fontSize: "0.75rem", lineHeight: 1.6, textAlign: "center", marginBottom: "1rem" }}>DeAnna R. Upshaw brings more than 10 years of leadership development experience and over 25 years in information technology, serving more than 240 satisfied clients.</p>
       <div style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(212,175,55,0.18)", borderRadius: 8, padding: "1rem", marginBottom: "1.25rem" }}>
         <p style={{ color: "#D4AF37", fontSize: "0.72rem", letterSpacing: "0.08em", textTransform: "uppercase", fontWeight: 700, marginBottom: "0.5rem", fontFamily: "'Montserrat', sans-serif" }}>The Next Dimension</p>
         <p style={{ color: "#E6E6E6", fontSize: "0.78rem", lineHeight: 1.7 }}>{next}</p>
