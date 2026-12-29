@@ -157,7 +157,7 @@ export default function Results({ lead, scores, onBookCall }: {
         const tagRes = await fetch('https://app.druaiconsulting.com/api/ghl-tag-freetier', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: lead.email }),
+          body: JSON.stringify({ email: lead.email, newsletterSubscribed: lead.newsletterSubscribed === true }),
         });
         if (tagRes.ok) {
           const tagData = await tagRes.json();

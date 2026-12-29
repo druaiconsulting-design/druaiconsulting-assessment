@@ -5,6 +5,9 @@ import { verifyEmail } from "../emailVerification";
 import { normalizePhone, saveToLocalStorage, sendWebhookJson } from "../utils";
 import { WEBHOOK_LEAD_URL } from "../config";
 import type { LeadData } from "../types";
+import { useBrandCopy } from "../../lib/brandCopy";
+
+const SIGNUP_URL = "https://app.druaiconsulting.com/api/jaylen-nonmember-signup";
 
 // ── CountryCodeSelector ───────────────────────────────────────────────────────
 
@@ -68,6 +71,8 @@ export default function LeadCapture({ onContinue }: { onContinue: (data: LeadDat
   const [emailSuggestion, setEmailSuggestion] = useState("");
   const [emailVerified, setEmailVerified] = useState(false);
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
+  const [smsConsent, setSmsConsent] = useState(false);
+  const positioning = useBrandCopy("positioning").split("\n");
   const emailVerifyTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleEmailBlur = async () => {
@@ -106,6 +111,13 @@ export default function LeadCapture({ onContinue }: { onContinue: (data: LeadDat
     const payload = { event_type: "form_submitted", tags: "AI-Assessment-Lead", first_name: form.firstName, last_name: form.lastName, email: form.email, phone: normalizePhone(countryCode.code + (form.phone || "")), company: form.company, role: form.role };
     saveToLocalStorage("form_submitted", payload);
     await sendWebhookJson(payload, WEBHOOK_LEAD_URL);
+    // Save the SMS answer on the contact. A problem here never holds the person back.
+    fetch(SIGNUP_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: form.email, first_name: form.firstName, last_name: form.lastName, phone: payload.phone, consent_sms: smsConsent, consent_only: true }),
+      keepalive: true,
+    }).catch(() => {});
     setLoading(false);
     onContinue({ ...form, phone: normalizePhone(countryCode.code + (form.phone || "")), country_name: countryCode.name, country_iso: countryCode.iso, newsletterSubscribed });
   };
@@ -113,7 +125,7 @@ export default function LeadCapture({ onContinue }: { onContinue: (data: LeadDat
   return (
     <div className="screen-enter flex flex-col" style={{ minHeight: "100dvh", background: "#0A2342", padding: "2.5rem 1.5rem 2rem", maxWidth: 480, margin: "0 auto", width: "100%" }}>
       <div className="mb-8">
-        <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "#D4AF37" }}>Before we begin —</h2>
+        <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif", color: "#D4AF37" }}>Before we begin</h2>
         <p className="text-sm leading-relaxed" style={{ color: "#E6E6E6" }}>Enter your details to receive your personalized results and AI readiness insights.</p>
       </div>
       <div className="flex flex-col gap-4 mb-6">
@@ -179,7 +191,18 @@ export default function LeadCapture({ onContinue }: { onContinue: (data: LeadDat
           {submitted && !form.role && <p className="text-xs mt-1" style={{ color: "#E53935" }}>Required</p>}
         </div>
       </div>
-      <label style={{ display: "flex", alignItems: "flex-start", gap: "0.6rem", marginBottom: "1.25rem", cursor: "pointer" }}>
+      <div className="mb-5 text-center">
+        <p className="text-sm font-bold leading-relaxed" style={{ color: "#FFFFFF" }}>
+          Stay ahead where {positioning[0]}
+          <br />
+          {positioning[1]}.
+        </p>
+        <p className="text-xs leading-relaxed mt-1" style={{ color: "#E6E6E6" }}>
+          Receive weekly leadership and AI tips in your inbox, practical and tailored for leaders to stay competitive.{" "}
+          <strong style={{ color: "#D4AF37" }}>Subscribe. Now!</strong>
+        </p>
+      </div>
+      <label style={{ display: "flex", alignItems: "flex-start", gap: "0.6rem", marginBottom: "1rem", cursor: "pointer" }}>
         <input
           type="checkbox"
           checked={newsletterSubscribed}
@@ -187,7 +210,18 @@ export default function LeadCapture({ onContinue }: { onContinue: (data: LeadDat
           style={{ marginTop: "0.2rem", width: "1rem", height: "1rem", flexShrink: 0, accentColor: "#D4AF37", cursor: "pointer" }}
         />
         <span className="text-xs leading-relaxed" style={{ color: "rgba(230,230,230,0.7)" }}>
-          Send me the LEAD, CLARITY, WIN! Newsletter — weekly insights on leadership and AI.
+          By subscribing, you agree to receive the weekly LEAD, CLARITY, WIN! Newsletter and other emails from DRU AI Consulting. Unsubscribe anytime.
+        </span>
+      </label>
+      <label style={{ display: "flex", alignItems: "flex-start", gap: "0.6rem", marginBottom: "1rem", cursor: "pointer" }}>
+        <input
+          type="checkbox"
+          checked={smsConsent}
+          onChange={(e) => setSmsConsent(e.target.checked)}
+          style={{ marginTop: "0.2rem", width: "1rem", height: "1rem", flexShrink: 0, accentColor: "#D4AF37", cursor: "pointer" }}
+        />
+        <span className="text-xs leading-relaxed" style={{ color: "rgba(230,230,230,0.7)" }}>
+          By submitting, you authorize Dimensional Solns, LLC to text/call the number above for informational/transactional messages, possibly using automated means. Msg/data rates apply, msg frequency varies. Consent is not a condition of purchase. Text HELP for help and STOP to unsubscribe.
         </span>
       </label>
       {error && <p className="text-sm mb-4" style={{ color: "#E53935" }}>{error}</p>}
